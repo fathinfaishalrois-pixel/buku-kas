@@ -5,154 +5,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buku Kas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #F5EFDD;
-    --stub: #FBF8EF;
-    --line: #C7B98C;
-    --ruled: #A8C3A055;
-    --ink: #1B3A4B;
-    --muted: #5A5236;
-    --label: #8A7A4E;
-    --in: #2F6B4F;
-    --out: #A63D40;
-    --gold: #B8863E;
+    --emerald-50:#ECFDF5; --emerald-500:#10B981; --emerald-600:#059669;
+    --teal-600:#0D9488;
+    --rose-50:#FFF1F2; --rose-500:#F43F5E; --rose-600:#E11D48;
+    --slate-50:#F8FAFC; --slate-100:#F1F5F9; --slate-200:#E2E8F0;
+    --slate-300:#CBD5E1; --slate-400:#94A3B8; --slate-500:#64748B;
+    --slate-800:#1E293B; --slate-900:#0F172A;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
+    background: linear-gradient(to bottom, var(--slate-50), var(--slate-100));
+    color: var(--slate-800);
     font-family: 'Inter', system-ui, sans-serif;
-    padding-bottom: 100px;
+    padding-bottom: 110px;
+    min-height: 100vh;
   }
-  .stamp-font { font-family: 'Special Elite', 'Courier New', monospace; }
-  .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; }
-  header { padding: 28px 20px 16px; border-bottom: 2px dashed var(--line); }
-  header .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
-  header h1 { font-size: 30px; margin: 4px 0 0; color: var(--ink); }
+  .f-display { font-family: 'Manrope', sans-serif; font-variant-numeric: tabular-nums; }
 
-  .kas-awal { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 16px 20px 0; color: var(--muted); }
-  .kas-awal input { background: transparent; border: none; border-bottom: 1px solid var(--line); width: 110px; outline: none; font-size: 14px; }
+  header { padding: 28px 20px 6px; }
+  header .eyebrow { font-size: 12px; color: var(--slate-400); }
+  header h1 { font-size: 24px; font-weight: 800; margin: 2px 0 0; font-family: 'Manrope', sans-serif; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 20px 0; }
-  .stub { background: var(--stub); border: 1.5px dashed var(--line); border-radius: 8px; padding: 12px; }
-  .stub .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .stub .value { font-size: 18px; font-weight: 600; }
-  .stub .sub { font-size: 11px; color: var(--label); margin-top: 2px; }
-  .stamp { border: 3px double var(--gold); background: var(--stub); border-radius: 8px; padding: 12px; transform: rotate(-2deg); }
-  .stamp .label { font-family: 'Special Elite', monospace; font-size: 12px; color: var(--gold); }
-  .stamp .value { color: var(--gold); font-weight: 700; }
-
-  .panel { margin: 20px 20px 0; background: var(--stub); border: 1.5px dashed var(--line); border-radius: 8px; padding: 16px; display: none; }
-  .panel.open { display: block; }
-  .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .panel-head span { font-family: 'Special Elite', monospace; font-size: 14px; }
-  .panel-head button { background: none; border: none; font-size: 18px; color: var(--label); cursor: pointer; }
-
-  .toggle-row { display: flex; gap: 8px; margin-bottom: 12px; }
-  .toggle-row button { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer; }
-  .toggle-row button.active-in { border-color: var(--in); background: var(--in); color: var(--stub); }
-  .toggle-row button.active-out { border-color: var(--out); background: var(--out); color: var(--stub); }
-
-  label.f { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .panel input[type="text"], .panel input[type="date"] {
-    width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 10px;
-    font-size: 14px; margin-bottom: 12px; background: #fff; color: var(--ink);
+  .hero { margin: 12px 20px 0; border-radius: 24px; padding: 20px;
+    background: linear-gradient(135deg, var(--emerald-500), var(--teal-600));
+    color: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 12px 24px -8px rgba(16,185,129,.4);
   }
-  .rp-field { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; background: #fff; margin-bottom: 4px; }
-  .rp-field span { padding-left: 10px; font-size: 14px; color: var(--muted); }
-  .rp-field input { border: none; background: transparent; padding: 10px; width: 100%; font-size: 14px; outline: none; }
+  .hero::before { content:''; position:absolute; right:-24px; top:-24px; width:112px; height:112px; border-radius:50%; background:rgba(255,255,255,.12); }
+  .hero::after { content:''; position:absolute; right:-8px; bottom:-8px; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.12); }
+  .hero .label { font-size: 12px; color: #D1FAE5; position: relative; }
+  .hero .value { font-size: 30px; font-weight: 800; margin-top: 4px; position: relative; }
+  .hero-row { display:flex; align-items:center; gap:10px; margin-top: 12px; position: relative; }
+  .hero-pill { display:flex; align-items:center; gap:4px; font-size:12px; background:rgba(255,255,255,.18); padding:5px 10px; border-radius:999px; }
+  .hero-settings { display:flex; align-items:center; gap:4px; font-size:12px; color:rgba(236,253,245,.85); background:none; border:none; margin-left:auto; cursor:pointer; transition:transform .15s; }
+  .hero-settings:active { transform: scale(.95); }
 
-  .form-error { color: var(--out); font-size: 12px; margin: 4px 0 8px; }
+  .kas-awal-wrap { overflow:hidden; max-height:0; opacity:0; transition: max-height .3s ease-out, opacity .3s ease-out, margin .3s; margin: 0 20px; }
+  .kas-awal-wrap.open { max-height:60px; opacity:1; margin: 8px 20px 0; }
+  .kas-awal-inner { background:#fff; border:1px solid var(--slate-100); border-radius:14px; padding:10px 12px; display:flex; align-items:center; gap:8px; font-size:14px; }
+  .kas-awal-inner span.lbl { color: var(--slate-500); }
+  .kas-awal-inner .rp { margin-left:auto; display:flex; align-items:center; gap:4px; }
+  .kas-awal-inner input { border:none; outline:none; width:100px; text-align:right; font-size:14px; }
 
-  .btn-primary { width: 100%; background: var(--ink); color: var(--paper); border: none; border-radius: 6px; padding: 12px; font-size: 14px; font-weight: 600; margin-top: 8px; cursor: pointer; }
+  .stats { display:flex; gap:12px; padding: 12px 20px 0; }
+  .stat-card { flex:1; background:#fff; border:1px solid var(--slate-100); border-radius:16px; padding:12px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .stat-icon { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:6px; }
+  .stat-card .lbl { font-size:12px; color: var(--slate-400); }
+  .stat-card .val { font-size:14px; font-weight:700; margin-top:2px; }
+
+  .riwayat { padding: 22px 20px 0; }
+  .riwayat .eyebrow { font-size:12px; color: var(--slate-400); margin-bottom: 8px; }
+  .list-empty { background:#fff; border:1.5px dashed var(--slate-200); border-radius:16px; padding:32px; text-align:center; color: var(--slate-400); font-size:14px; }
+
+  .row { background:#fff; border:1px solid var(--slate-100); border-radius:16px; padding:12px; display:flex; align-items:center; gap:10px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04); margin-bottom:8px;
+    animation: fadeUp .4s cubic-bezier(.16,1,.3,1) both;
+    transition: opacity .26s ease, transform .26s ease;
+  }
+  .row.removing { opacity:0; transform: scale(.95); }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform: translateY(0); } }
+  .row-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .row-body { min-width:0; flex:1; }
+  .row-body .ket { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row-body .meta { font-size:12px; color: var(--slate-400); margin-top:2px; }
+  .row-right { text-align:right; flex-shrink:0; }
+  .row-right .jumlah { font-size:14px; font-weight:700; }
+  .row-right .del { background:none; border:none; color: var(--slate-300); font-size:12px; margin-top:4px; cursor:pointer; padding:0; }
+  .row-right .del:active { transform: scale(.9); }
+
+  footer.note { padding: 18px 20px 0; font-size:12px; color: var(--slate-400); }
+
+  .fab-wrap { position: fixed; bottom:24px; right:20px; width:56px; height:56px; z-index:40; }
+  .fab-ping { position:absolute; inset:0; border-radius:50%; background: var(--emerald-500); opacity:.55; animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+  @keyframes ping { 75%,100% { transform: scale(1.7); opacity:0; } }
+  .fab { position:relative; width:56px; height:56px; border-radius:50%; border:none; color:#fff; font-size:28px;
+    background: linear-gradient(135deg, var(--emerald-500), var(--teal-600));
+    box-shadow: 0 10px 20px -6px rgba(16,185,129,.5);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; transition: transform .15s;
+  }
+  .fab:active { transform: scale(.9); }
+
+  .overlay { position:fixed; inset:0; z-index:50; opacity:0; pointer-events:none; transition: opacity .3s; }
+  .overlay.open { opacity:1; pointer-events:auto; }
+  .overlay-bg { position:absolute; inset:0; background: rgba(15,23,42,.4); }
+  .sheet { position:absolute; bottom:0; left:0; right:0; background:#fff; border-radius:24px 24px 0 0; padding:20px 20px 32px;
+    transform: translateY(100%); transition: transform .3s cubic-bezier(.16,1,.3,1); max-height: 88vh; overflow-y:auto; }
+  .overlay.open .sheet { transform: translateY(0); }
+  .sheet-handle { width:40px; height:4px; background: var(--slate-200); border-radius:99px; margin: 0 auto 16px; }
+  .sheet-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .sheet-head span { font-family:'Manrope',sans-serif; font-weight:700; }
+  .sheet-head button { background:none; border:none; color: var(--slate-400); font-size:20px; cursor:pointer; }
+
+  .toggle-row { position:relative; display:flex; background: var(--slate-100); border-radius:12px; padding:4px; margin-bottom:16px; }
+  .toggle-indicator { position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:8px; background:#fff;
+    box-shadow: 0 1px 3px rgba(15,23,42,.15); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .toggle-indicator.right { transform: translateX(100%); }
+  .toggle-row button { position:relative; flex:1; padding:9px; border:none; background:none; font-size:14px; font-weight:600; color: var(--slate-400); cursor:pointer; z-index:1; }
+  .toggle-row button.active-in { color: var(--emerald-600); }
+  .toggle-row button.active-out { color: var(--rose-600); }
+
+  label.f { display:block; font-size:12px; color: var(--slate-500); margin-bottom:5px; }
+  .sheet input[type=text], .sheet input[type=date] { width:100%; border:1px solid var(--slate-200); border-radius:12px; padding:11px; font-size:14px; margin-bottom:12px; color: var(--slate-800); }
+  .rp-field { display:flex; align-items:center; border:1px solid var(--slate-200); border-radius:12px; margin-bottom:4px; }
+  .rp-field span { padding-left:12px; font-size:14px; color: var(--slate-400); }
+  .rp-field input { border:none; padding:11px; width:100%; font-size:14px; outline:none; }
+  .icon-field { display:flex; align-items:center; border:1px solid var(--slate-200); border-radius:12px; margin-bottom:12px; }
+  .icon-field svg { margin-left:12px; flex-shrink:0; }
+  .icon-field input { border:none; padding:11px; width:100%; font-size:14px; outline:none; }
+
+  .form-error { color: var(--rose-500); font-size:12px; margin:5px 0 0; }
+  .btn-primary { width:100%; background: var(--slate-900); color:#fff; border:none; border-radius:12px; padding:13px; font-size:14px; font-weight:700; margin-top:16px; cursor:pointer; transition: transform .1s; }
   .btn-primary:active { transform: scale(.98); }
 
-  .riwayat { padding: 24px 20px 0; }
-  .riwayat .eyebrow { font-family: 'Special Elite', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--label); margin-bottom: 8px; }
-  .list-empty { background: var(--stub); border: 1.5px dashed var(--line); border-radius: 8px; padding: 24px; text-align: center; color: var(--label); font-size: 14px; }
-  .ledger { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background-image: repeating-linear-gradient(to bottom, transparent, transparent 62px, var(--ruled) 62px, var(--ruled) 63px); }
-  .row { display: flex; justify-content: space-between; gap: 12px; padding: 14px 12px; border-left: 4px solid var(--in); }
-  .row.out { border-left-color: var(--out); }
-  .row .ket { font-size: 14px; font-weight: 500; }
-  .row .meta { font-size: 11px; color: var(--label); margin-top: 2px; }
-  .row .jumlah { font-size: 14px; font-weight: 600; text-align: right; white-space: nowrap; }
-  .row .jumlah.in { color: var(--in); }
-  .row .jumlah.out { color: var(--out); }
-  .row .del { background: none; border: none; color: var(--line); font-size: 13px; margin-top: 4px; cursor: pointer; }
-
-  footer.note { padding: 16px 20px 0; font-size: 11px; color: var(--label); }
-
-  .fab { position: fixed; bottom: 24px; right: 20px; width: 56px; height: 56px; border-radius: 50%;
-    background: var(--ink); color: var(--paper); border: none; font-size: 26px; box-shadow: 0 4px 12px rgba(0,0,0,.25); cursor: pointer; }
-  .fab:active { transform: scale(.93); }
+  .toast { position:fixed; top:16px; left:50%; transform:translate(-50%,-10px); opacity:0; z-index:60;
+    background: var(--slate-900); color:#fff; font-size:13px; padding:9px 16px; border-radius:999px;
+    display:flex; align-items:center; gap:6px; pointer-events:none; transition: opacity .25s, transform .25s; }
+  .toast.show { opacity:1; transform: translate(-50%,0); }
 </style>
 </head>
 <body>
 
 <header>
-  <p class="eyebrow">Catatan Keuangan Harian</p>
-  <h1 class="stamp-font">Buku Kas</h1>
+  <p class="eyebrow">Catatan keuangan</p>
+  <h1>Buku Kas</h1>
 </header>
 
-<div class="kas-awal">
-  <span>Kas awal / modal:</span>
-  <span class="mono">Rp <input type="text" inputmode="numeric" id="kasAwalInput"></span>
-</div>
-
-<div class="grid">
-  <div class="stub">
-    <div class="label">Uang Kotor</div>
-    <div class="value mono" id="totalMasuk" style="color:var(--in)">Rp 0</div>
-    <div class="sub">Total pemasukan</div>
-  </div>
-  <div class="stub">
-    <div class="label">Pengeluaran</div>
-    <div class="value mono" id="totalKeluar" style="color:var(--out)">Rp 0</div>
-    <div class="sub">Total keluar</div>
-  </div>
-  <div class="stub">
-    <div class="label">Uang Bersih</div>
-    <div class="value mono" id="uangBersih">Rp 0</div>
-    <div class="sub">Masuk − keluar</div>
-  </div>
-  <div class="stamp">
-    <div class="label">SISA KAS</div>
-    <div class="value mono" id="sisaKas">Rp 0</div>
-    <div class="sub">Uang di tangan</div>
+<div class="hero">
+  <p class="label">Sisa Kas</p>
+  <p class="value f-display" id="heroSisa">Rp 0</p>
+  <div class="hero-row">
+    <span class="hero-pill f-display">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+      <span id="heroBersih">Rp 0</span>
+    </span>
+    <button class="hero-settings" id="toggleKasAwal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Kas awal
+    </button>
   </div>
 </div>
 
-<div class="panel" id="panel">
-  <div class="panel-head">
-    <span>Catat Transaksi</span>
-    <button id="closePanel">&times;</button>
+<div class="kas-awal-wrap" id="kasAwalWrap">
+  <div class="kas-awal-inner">
+    <span class="lbl">Kas awal / modal</span>
+    <span class="rp f-display">Rp <input type="text" inputmode="numeric" id="kasAwalInput"></span>
   </div>
+</div>
 
-  <div class="toggle-row">
-    <button id="btnMasuk" class="active-in">Pemasukan</button>
-    <button id="btnKeluar">Pengeluaran</button>
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:var(--emerald-50)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+    </div>
+    <p class="lbl">Uang Kotor</p>
+    <p class="val f-display" id="statMasuk">Rp 0</p>
   </div>
-
-  <label class="f">Tanggal</label>
-  <input type="date" id="fTanggal">
-
-  <label class="f">Keterangan</label>
-  <input type="text" id="fKeterangan" placeholder="mis. Jual dagangan, Beli bahan baku">
-
-  <label class="f">No. Nota (opsional)</label>
-  <input type="text" id="fNota" placeholder="mis. NT-0012">
-
-  <label class="f">Jumlah</label>
-  <div class="rp-field">
-    <span>Rp</span>
-    <input type="text" inputmode="numeric" id="fJumlah" placeholder="0">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:var(--rose-50)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="3"><path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg>
+    </div>
+    <p class="lbl">Pengeluaran</p>
+    <p class="val f-display" id="statKeluar">Rp 0</p>
   </div>
-  <div class="form-error" id="formError"></div>
-
-  <button class="btn-primary" id="btnSimpan">Simpan Transaksi</button>
 </div>
 
 <div class="riwayat">
@@ -162,7 +181,53 @@
 
 <footer class="note">Data tersimpan otomatis di perangkat ini (browser).</footer>
 
-<button class="fab" id="fab">+</button>
+<div class="fab-wrap">
+  <span class="fab-ping"></span>
+  <button class="fab" id="fab">+</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-bg" id="overlayBg"></div>
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <span>Catat Transaksi</span>
+      <button id="closeSheet">&times;</button>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-indicator" id="toggleIndicator"></div>
+      <button id="btnMasuk" class="active-in">Pemasukan</button>
+      <button id="btnKeluar">Pengeluaran</button>
+    </div>
+
+    <label class="f">Tanggal</label>
+    <input type="date" id="fTanggal">
+
+    <label class="f">Keterangan</label>
+    <input type="text" id="fKeterangan" placeholder="mis. Jual dagangan, Beli bahan baku">
+
+    <label class="f">No. Nota (opsional)</label>
+    <div class="icon-field">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+      <input type="text" id="fNota" placeholder="mis. NT-0012">
+    </div>
+
+    <label class="f">Jumlah</label>
+    <div class="rp-field">
+      <span class="f-display">Rp</span>
+      <input type="text" inputmode="numeric" id="fJumlah" placeholder="0">
+    </div>
+    <div class="form-error" id="formError"></div>
+
+    <button class="btn-primary" id="btnSimpan">Simpan Transaksi</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
 
 <script>
   const KEY_TX = 'buku-kas-transaksi';
@@ -171,8 +236,9 @@
   let transaksi = JSON.parse(localStorage.getItem(KEY_TX) || '[]');
   let kasAwal = parseInt(localStorage.getItem(KEY_KAS) || '0', 10);
   let jenisAktif = 'masuk';
+  const displayed = { sisa: 0, masuk: 0, keluar: 0, bersih: 0 };
 
-  const rp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n || 0);
+  const rp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Math.round(n) || 0);
   const ribuan = (digits) => digits ? new Intl.NumberFormat('id-ID').format(parseInt(digits, 10)) : '';
   const tglIndo = (iso) => {
     try { return new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }); }
@@ -181,14 +247,19 @@
   const onlyDigits = (s) => s.replace(/\D/g, '');
 
   const els = {
+    heroSisa: document.getElementById('heroSisa'),
+    heroBersih: document.getElementById('heroBersih'),
     kasAwalInput: document.getElementById('kasAwalInput'),
-    totalMasuk: document.getElementById('totalMasuk'),
-    totalKeluar: document.getElementById('totalKeluar'),
-    uangBersih: document.getElementById('uangBersih'),
-    sisaKas: document.getElementById('sisaKas'),
-    panel: document.getElementById('panel'),
+    kasAwalWrap: document.getElementById('kasAwalWrap'),
+    toggleKasAwal: document.getElementById('toggleKasAwal'),
+    statMasuk: document.getElementById('statMasuk'),
+    statKeluar: document.getElementById('statKeluar'),
+    listWrap: document.getElementById('listWrap'),
+    overlay: document.getElementById('overlay'),
+    overlayBg: document.getElementById('overlayBg'),
     fab: document.getElementById('fab'),
-    closePanel: document.getElementById('closePanel'),
+    closeSheet: document.getElementById('closeSheet'),
+    toggleIndicator: document.getElementById('toggleIndicator'),
     btnMasuk: document.getElementById('btnMasuk'),
     btnKeluar: document.getElementById('btnKeluar'),
     fTanggal: document.getElementById('fTanggal'),
@@ -197,12 +268,40 @@
     fJumlah: document.getElementById('fJumlah'),
     formError: document.getElementById('formError'),
     btnSimpan: document.getElementById('btnSimpan'),
-    listWrap: document.getElementById('listWrap'),
+    toast: document.getElementById('toast'),
+    toastMsg: document.getElementById('toastMsg'),
   };
 
   function save() {
     localStorage.setItem(KEY_TX, JSON.stringify(transaksi));
     localStorage.setItem(KEY_KAS, String(kasAwal));
+  }
+
+  function animateValue(key, el, to) {
+    const from = displayed[key];
+    const duration = 700;
+    const startTime = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = from + (to - from) * eased;
+      el.textContent = rp(val);
+      if (t < 1) requestAnimationFrame(tick);
+      else { displayed[key] = to; el.textContent = rp(to); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function escapeHtml(s) {
+    const div = document.createElement('div');
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  function showToast(msg) {
+    els.toastMsg.textContent = msg;
+    els.toast.classList.add('show');
+    setTimeout(() => els.toast.classList.remove('show'), 1600);
   }
 
   function render() {
@@ -211,11 +310,10 @@
     const bersih = totalM - totalK;
     const sisa = kasAwal + bersih;
 
-    els.totalMasuk.textContent = rp(totalM);
-    els.totalKeluar.textContent = rp(totalK);
-    els.uangBersih.textContent = rp(bersih);
-    els.uangBersih.style.color = 'var(--ink)';
-    els.sisaKas.textContent = rp(sisa);
+    animateValue('masuk', els.statMasuk, totalM);
+    animateValue('keluar', els.statKeluar, totalK);
+    animateValue('bersih', els.heroBersih, bersih);
+    animateValue('sisa', els.heroSisa, sisa);
     els.kasAwalInput.value = ribuan(String(kasAwal));
 
     const asc = [...transaksi].sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.ts - b.ts);
@@ -230,31 +328,28 @@
       return;
     }
 
-    els.listWrap.innerHTML = '<div class="ledger">' + withSaldo.map(t => `
-      <div class="row ${t.jenis === 'keluar' ? 'out' : ''}">
-        <div class="min0">
-          <div class="ket">${escapeHtml(t.keterangan)}</div>
-          <div class="meta mono">${tglIndo(t.tanggal)}${t.nota ? ' · Nota ' + escapeHtml(t.nota) : ''}</div>
-          <div class="meta mono">Saldo: ${rp(t.saldoBerjalan)}</div>
+    els.listWrap.innerHTML = withSaldo.map(t => `
+      <div class="row" data-id="${t.id}">
+        <div class="row-icon" style="background:${t.jenis === 'masuk' ? 'var(--emerald-50)' : 'var(--rose-50)'}">
+          ${t.jenis === 'masuk'
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="3"><path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg>'}
         </div>
-        <div>
-          <div class="jumlah mono ${t.jenis === 'masuk' ? 'in' : 'out'}">${t.jenis === 'masuk' ? '+' : '−'}${rp(t.jumlah)}</div>
+        <div class="row-body">
+          <div class="ket">${escapeHtml(t.keterangan)}</div>
+          <div class="meta f-display">${tglIndo(t.tanggal)}${t.nota ? ' · Nota ' + escapeHtml(t.nota) : ''}</div>
+        </div>
+        <div class="row-right">
+          <div class="jumlah f-display" style="color:${t.jenis === 'masuk' ? 'var(--emerald-600)' : 'var(--rose-600)'}">${t.jenis === 'masuk' ? '+' : '−'}${rp(t.jumlah)}</div>
           <button class="del" data-id="${t.id}">Hapus</button>
         </div>
       </div>
-    `).join('') + '</div>';
-  }
-
-  function escapeHtml(s) {
-    const div = document.createElement('div');
-    div.textContent = s;
-    return div.innerHTML;
+    `).join('');
   }
 
   function resetForm() {
     jenisAktif = 'masuk';
-    els.btnMasuk.className = 'active-in';
-    els.btnKeluar.className = '';
+    setToggle('masuk');
     els.fTanggal.value = new Date().toISOString().slice(0, 10);
     els.fKeterangan.value = '';
     els.fNota.value = '';
@@ -262,24 +357,26 @@
     els.formError.textContent = '';
   }
 
-  els.fab.addEventListener('click', () => { resetForm(); els.panel.classList.add('open'); });
-  els.closePanel.addEventListener('click', () => els.panel.classList.remove('open'));
+  function setToggle(v) {
+    jenisAktif = v;
+    els.toggleIndicator.classList.toggle('right', v === 'keluar');
+    els.btnMasuk.className = v === 'masuk' ? 'active-in' : '';
+    els.btnKeluar.className = v === 'keluar' ? 'active-out' : '';
+  }
 
-  els.btnMasuk.addEventListener('click', () => {
-    jenisAktif = 'masuk';
-    els.btnMasuk.className = 'active-in';
-    els.btnKeluar.className = '';
-  });
-  els.btnKeluar.addEventListener('click', () => {
-    jenisAktif = 'keluar';
-    els.btnKeluar.className = 'active-out';
-    els.btnMasuk.className = '';
-  });
+  function openSheet() { resetForm(); els.overlay.classList.add('open'); }
+  function closeSheet() { els.overlay.classList.remove('open'); }
 
-  els.fJumlah.addEventListener('input', (e) => {
-    const digits = onlyDigits(e.target.value);
-    e.target.value = ribuan(digits);
-  });
+  els.fab.addEventListener('click', openSheet);
+  els.closeSheet.addEventListener('click', closeSheet);
+  els.overlayBg.addEventListener('click', closeSheet);
+
+  els.toggleKasAwal.addEventListener('click', () => els.kasAwalWrap.classList.toggle('open'));
+
+  els.btnMasuk.addEventListener('click', () => setToggle('masuk'));
+  els.btnKeluar.addEventListener('click', () => setToggle('keluar'));
+
+  els.fJumlah.addEventListener('input', (e) => { e.target.value = ribuan(onlyDigits(e.target.value)); });
 
   els.kasAwalInput.addEventListener('change', (e) => {
     kasAwal = parseInt(onlyDigits(e.target.value), 10) || 0;
@@ -305,15 +402,20 @@
     });
     save();
     render();
-    els.panel.classList.remove('open');
+    closeSheet();
+    showToast(jenisAktif === 'masuk' ? 'Pemasukan tersimpan' : 'Pengeluaran tersimpan');
   });
 
   els.listWrap.addEventListener('click', (e) => {
     const btn = e.target.closest('.del');
     if (!btn) return;
-    transaksi = transaksi.filter(t => t.id !== btn.dataset.id);
-    save();
-    render();
+    const row = btn.closest('.row');
+    row.classList.add('removing');
+    setTimeout(() => {
+      transaksi = transaksi.filter(t => t.id !== btn.dataset.id);
+      save();
+      render();
+    }, 260);
   });
 
   render();
