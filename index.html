@@ -245,6 +245,13 @@
     catch { return iso; }
   };
   const onlyDigits = (s) => s.replace(/\D/g, '');
+  const todayLocal = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
 
   const els = {
     heroSisa: document.getElementById('heroSisa'),
@@ -350,7 +357,7 @@
   function resetForm() {
     jenisAktif = 'masuk';
     setToggle('masuk');
-    els.fTanggal.value = new Date().toISOString().slice(0, 10);
+    els.fTanggal.value = todayLocal();
     els.fKeterangan.value = '';
     els.fNota.value = '';
     els.fJumlah.value = '';
@@ -395,7 +402,7 @@
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       ts: Date.now(),
       jenis: jenisAktif,
-      tanggal: els.fTanggal.value || new Date().toISOString().slice(0, 10),
+      tanggal: els.fTanggal.value || todayLocal(),
       keterangan,
       nota: els.fNota.value.trim(),
       jumlah,
