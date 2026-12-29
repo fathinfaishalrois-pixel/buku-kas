@@ -143,7 +143,7 @@
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
       <span id="heroBersih">Rp 0</span>
     </span>
-    <button class="hero-settings" id="toggleKasAwal">
+    <button class="hero-settings" id="toggleKasAwal" type="button" aria-expanded="false" aria-controls="kasAwalWrap">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
       Kas awal
     </button>
@@ -183,16 +183,16 @@
 
 <div class="fab-wrap">
   <span class="fab-ping"></span>
-  <button class="fab" id="fab">+</button>
+  <button class="fab" id="fab" type="button" aria-label="Tambah transaksi">+</button>
 </div>
 
-<div class="overlay" id="overlay">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
   <div class="overlay-bg" id="overlayBg"></div>
   <div class="sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <span>Catat Transaksi</span>
-      <button id="closeSheet">&times;</button>
+      <span id="sheetTitle">Catat Transaksi</span>
+      <button id="closeSheet" type="button" aria-label="Tutup form transaksi">&times;</button>
     </div>
 
     <div class="toggle-row">
@@ -371,14 +371,29 @@
     els.btnKeluar.className = v === 'keluar' ? 'active-out' : '';
   }
 
-  function openSheet() { resetForm(); els.overlay.classList.add('open'); }
-  function closeSheet() { els.overlay.classList.remove('open'); }
+  function openSheet() {
+    resetForm();
+    els.overlay.classList.add('open');
+    els.overlay.setAttribute('aria-hidden', 'false');
+    els.fTanggal.focus();
+  }
+  function closeSheet() {
+    els.overlay.classList.remove('open');
+    els.overlay.setAttribute('aria-hidden', 'true');
+    els.fab.focus();
+  }
 
   els.fab.addEventListener('click', openSheet);
   els.closeSheet.addEventListener('click', closeSheet);
   els.overlayBg.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && els.overlay.classList.contains('open')) closeSheet();
+  });
 
-  els.toggleKasAwal.addEventListener('click', () => els.kasAwalWrap.classList.toggle('open'));
+  els.toggleKasAwal.addEventListener('click', () => {
+    els.kasAwalWrap.classList.toggle('open');
+    els.toggleKasAwal.setAttribute('aria-expanded', String(els.kasAwalWrap.classList.contains('open')));
+  });
 
   els.btnMasuk.addEventListener('click', () => setToggle('masuk'));
   els.btnKeluar.addEventListener('click', () => setToggle('keluar'));
